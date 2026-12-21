@@ -1,0 +1,121 @@
+{
+  "dataset": "Synthetic financial history (fictional)",
+  "n_records": 8000,
+  "train_records": 6400,
+  "test_records": 1600,
+  "positive_rate": 0.19175,
+  "test_positive_rate": 0.191875,
+  "positive_label": "Simulated delinquency within the following 12 months",
+  "selection_rule": "Highest mean 5-fold stratified CV ROC-AUC on training data only",
+  "selected_model": "Logistic Regression",
+  "threshold": 0.5,
+  "models": [
+    {
+      "model": "Logistic Regression",
+      "cv_roc_auc": 0.7642801139441235,
+      "cv_roc_auc_std": 0.0126695956232761,
+      "accuracy": 0.82625,
+      "precision": 0.6260869565217392,
+      "recall": 0.23452768729641693,
+      "f1": 0.3412322274881517,
+      "roc_auc": 0.8017966953100005,
+      "average_precision": 0.5331457248542542,
+      "selected": true
+    },
+    {
+      "model": "Decision Tree",
+      "cv_roc_auc": 0.7319202556622354,
+      "cv_roc_auc_std": 0.00738257764141596,
+      "accuracy": 0.826875,
+      "precision": 0.6415094339622641,
+      "recall": 0.22149837133550487,
+      "f1": 0.32929782082324455,
+      "roc_auc": 0.7379739564832939,
+      "average_precision": 0.44995557596827396,
+      "selected": false
+    },
+    {
+      "model": "Random Forest",
+      "cv_roc_auc": 0.7556727696427291,
+      "cv_roc_auc_std": 0.01106105493479747,
+      "accuracy": 0.826875,
+      "precision": 0.6666666666666666,
+      "recall": 0.19543973941368079,
+      "f1": 0.3022670025188917,
+      "roc_auc": 0.7904174570664892,
+      "average_precision": 0.5033086934369639,
+      "selected": false
+    }
+  ],
+  "confusion_matrix": [
+    [
+      1250,
+      43
+    ],
+    [
+      235,
+      72
+    ]
+  ],
+  "majority_class_test_accuracy": 0.808125,
+  "alternative_threshold": {
+    "threshold": 0.23,
+    "training_oof_f1": 0.4851288830138797,
+    "test_accuracy": 0.76125,
+    "test_precision": 0.4233128834355828,
+    "test_recall": 0.6742671009771987,
+    "test_f1": 0.5201005025125628
+  },
+  "raw_features": [
+    "monthly_income",
+    "monthly_debt_payment",
+    "credit_balance",
+    "credit_limit",
+    "savings",
+    "late_payments_12m",
+    "missed_payments_12m",
+    "credit_history_months",
+    "open_credit_accounts"
+  ],
+  "engineered_features": [
+    "debt_to_income",
+    "credit_utilization",
+    "savings_to_income",
+    "payment_issue_rate",
+    "credit_history_years"
+  ],
+  "cv_folds": {
+    "Logistic Regression": [
+      0.7773073233633689,
+      0.7655957604063468,
+      0.748149462683624,
+      0.7787636793847974,
+      0.7515843438824805
+    ],
+    "Decision Tree": [
+      0.723579201459326,
+      0.7271253007501062,
+      0.7323020802523909,
+      0.7453140096618358,
+      0.7312806861875185
+    ],
+    "Random Forest": [
+      0.7701600855466968,
+      0.7537780503530375,
+      0.7562654047126097,
+      0.7615498373262348,
+      0.7366104702750664
+    ]
+  },
+  "missing_counts": {
+    "monthly_income": 207,
+    "monthly_debt_payment": 0,
+    "credit_balance": 183,
+    "credit_limit": 0,
+    "savings": 170,
+    "late_payments_12m": 188,
+    "missed_payments_12m": 0,
+    "credit_history_months": 0,
+    "open_credit_accounts": 0
+  }
+}

@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Credit Risk Lab</title>
+<link rel="stylesheet" href="/style.css">
+<script src="/app.js" defer></script>
+</head>
+<body>
+<header><div class="nav"><div class="brand"><span class="mark">↗</span> Credit Risk Lab</div>
+<nav><a href="#experiment">Prediction demo</a><a href="#evaluation">Model evaluation</a></nav>
+<span class="tag"><span></span> Synthetic data</span></div></header>
+<main>
+<section class="intro">
+<div><p class="eyebrow">MACHINE LEARNING PROJECT</p><h1>Credit scoring, explained.</h1>
+<p>Explore how financial history translates into a simulated delinquency prediction, then compare three classification models.</p></div>
+<div class="intro-metric"><span>Training dataset</span><strong id="records">—</strong><small>Fictional financial records</small></div>
+</section>
+<div class="notice"><strong>Educational demo.</strong> This model was trained on entirely simulated data. Its output is not a real credit score, credit assessment, or lending recommendation. Use fictional examples only.</div>
+<section id="experiment" class="section">
+<div class="section-head"><div><h2>Prediction demo</h2><p>Enter a fictional financial profile. All money values are in INR.</p></div><button id="reset" type="button" class="secondary">Reset example</button></div>
+<div class="experiment-grid">
+<form id="profile" class="panel">
+<div class="form-heading"><h3>Financial profile</h3><span>9 input features</span></div>
+<div class="fields">
+<label>Monthly income (₹)<input name="monthly_income" type="number" min="1" max="10000000" step="0.01" required value="65000"></label>
+<label>Monthly debt payments (₹)<input name="monthly_debt_payment" type="number" min="0" max="10000000" step="0.01" required value="15000"></label>
+<label>Credit balance (₹)<input name="credit_balance" type="number" min="0" max="100000000" step="0.01" required value="35000"></label>
+<label>Total credit limit (₹)<input name="credit_limit" type="number" min="1" max="100000000" step="0.01" required value="100000"></label>
+<label>Liquid savings (₹)<input name="savings" type="number" min="0" max="100000000" step="0.01" required value="80000"></label>
+<label>Credit history (months)<input name="credit_history_months" type="number" min="0" max="720" step="1" required value="72"></label>
+<label>Late payments (past 12 mo.)<input name="late_payments_12m" type="number" min="0" max="12" step="1" required value="1"></label>
+<label>Missed payments (past 12 mo.)<input name="missed_payments_12m" type="number" min="0" max="12" step="1" required value="0"></label>
+<label>Open credit accounts<input name="open_credit_accounts" type="number" min="0" max="100" step="1" required value="3"></label>
+</div>
+<p class="muted small">Late and missed payments represent distinct months, with a combined maximum of 12.</p>
+<button class="primary" type="submit">Run simulated prediction <span>→</span></button>
+<p id="error" role="alert"></p>
+</form>
+<div class="panel results" aria-live="polite">
+<div class="form-heading"><h3>Model output</h3><span id="chosen" class="model-label">Loading model…</span></div>
+<div class="score"><p>Estimated simulated delinquency probability</p><strong id="probability">—</strong><div class="track"><div id="fill"></div><span id="marker" title="Model threshold"></span></div><div class="track-label"><span>0%</span><span>50% threshold</span><span>100%</span></div></div>
+<p id="classification" class="prediction">Run a prediction to see the result.</p>
+<p id="outside" class="warning" hidden></p>
+<div class="derived">
+<div><span>Debt-to-income</span><strong id="dti">—</strong></div>
+<div><span>Credit utilization</span><strong id="util">—</strong></div>
+<div><span>Savings / income</span><strong id="savings-ratio">—</strong></div>
+<div><span>Payment issue rate</span><strong id="payment-rate">—</strong></div>
+</div>
+<p class="muted small">The engineered ratios are shown for inspection, not as individual explanations of model decisions. The 0.50 threshold is illustrative.</p>
+</div></div>
+</section>
+<section id="evaluation" class="section">
+<div class="section-head"><div><h2>Model evaluation</h2><p>Comparison on the untouched 20% test split; model selection uses training cross-validation only.</p></div></div>
+<div class="stat-grid">
+<div class="panel stat"><span>Selected model</span><strong id="selected">—</strong><small>Highest validation ROC-AUC</small></div>
+<div class="panel stat"><span>Test ROC-AUC</span><strong id="auc">—</strong><small>Ranking performance</small></div>
+<div class="panel stat"><span>Test F1-score</span><strong id="f1">—</strong><small>Threshold 0.50</small></div>
+<div class="panel stat"><span>Test samples</span><strong id="test-records">—</strong><small>Stratified split</small></div>
+</div>
+<div class="panel table-panel"><h3>Held-out performance</h3><div class="table-wrap"><table><thead><tr><th>Classifier</th><th>CV AUC</th><th>Accuracy</th><th>Precision</th><th>Recall</th><th>F1</th><th>ROC-AUC</th></tr></thead><tbody id="metrics"></tbody></table></div><p class="muted small">Precision, recall, and F1 treat simulated delinquency as the positive class. Threshold-dependent metrics use 0.50.</p><p class='muted small' id='threshold-study'></p></div>
+<div class="chart-grid">
+<figure class="panel"><img src="/roc_curves.png" alt="ROC curves comparing three classifiers"><figcaption>ROC curves</figcaption></figure>
+<figure class="panel"><img src="/confusion_matrix.png" alt="Selected model confusion matrix"><figcaption>Selected model confusion matrix</figcaption></figure>
+<figure class="panel wide"><img src="/model_comparison.png" alt="Bar chart comparing accuracy, precision, recall, F1 and ROC-AUC"><figcaption>Model metric comparison</figcaption></figure>
+<figure class="panel wide"><img src="/data_exploration.png" alt="Class balance and debt-to-income distribution"><figcaption>Dataset exploration</figcaption></figure>
+</div>
+</section>
+</main>
+<footer>Credit Risk Lab · Python / scikit-learn · Fictional data · Local educational demonstration</footer>
+</body></html>
